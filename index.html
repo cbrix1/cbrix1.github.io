@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mastermind - Midcentury Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="game-header">
+      <p class="eyebrow">Classic Logic Puzzle</p>
+      <h1>Mastermind</h1>
+      <p class="subtitle">Crack the 4-color code in 10 rounds.</p>
+    </header>
+
+    <section class="game-options" aria-label="game options">
+      <label for="difficultySelect">Difficulty</label>
+      <select id="difficultySelect">
+        <option value="easy">Easy (4 pegs, 10 rounds, 6 colors)</option>
+        <option value="standard" selected>Standard (4 pegs, 10 rounds, 8 colors)</option>
+        <option value="hard">Hard (5 pegs, 12 rounds, 8 colors)</option>
+        <option value="custom">Custom</option>
+      </select>
+      <div class="custom-options" id="customOptions" aria-label="custom settings">
+        <label for="customCodeSize">Pegs</label>
+        <input id="customCodeSize" type="number" min="3" max="8" value="4">
+        <label for="customRounds">Rounds</label>
+        <input id="customRounds" type="number" min="6" max="15" value="10">
+        <label for="customColors">Colors</label>
+        <input id="customColors" type="number" min="4" max="8" value="8">
+      </div>
+      <label class="toggle-wrap" for="allowDuplicates">
+        <input id="allowDuplicates" type="checkbox" checked>
+        Allow duplicate colors
+      </label>
+    </section>
+
+    <section class="controls" aria-label="game controls">
+      <div class="palette" id="palette" role="group" aria-label="color palette"></div>
+      <button class="btn btn-submit" id="submitGuess" type="button">Check Guess</button>
+      <button class="btn btn-secondary" id="newGame" type="button">New Game</button>
+      <button class="btn btn-secondary" id="revealCode" type="button">Reveal Code</button>
+    </section>
+
+    <section class="status-panel" aria-live="polite">
+      <p id="statusText">Choose 4 colors to start.</p>
+      <p id="roundText">Round 1 of 10</p>
+    </section>
+
+    <section class="current-guess-wrap" aria-label="current guess">
+      <h2>Current Guess</h2>
+      <div class="current-guess" id="currentGuess"></div>
+    </section>
+
+    <section class="board-wrap" aria-label="guess history">
+      <h2>Board</h2>
+      <ol class="board" id="board"></ol>
+    </section>
+
+    <section class="stats-wrap" aria-label="player stats">
+      <h2>Stats</h2>
+      <div class="stats-grid">
+        <p>Current Streak: <strong id="streakValue">0</strong></p>
+        <p>Best Streak: <strong id="bestStreakValue">0</strong></p>
+        <p>Total Wins: <strong id="winsValue">0</strong></p>
+        <p>Total Losses: <strong id="lossesValue">0</strong></p>
+        <p>Best Score: <strong id="bestScoreValue">-</strong></p>
+      </div>
+      <button class="btn btn-secondary" id="resetStats" type="button">Reset Stats</button>
+    </section>
+
+    <details class="rules">
+      <summary>How to Play</summary>
+      <ul>
+        <li>Pick colors to match the code size for your selected difficulty.</li>
+        <li>A filled feedback dot means right color, right position.</li>
+        <li>A hollow feedback dot means right color, wrong position.</li>
+        <li>No dot means that color is not in the code.</li>
+      </ul>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
